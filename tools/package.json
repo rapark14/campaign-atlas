@@ -1,0 +1,12 @@
+{
+  "name": "campaign-atlas-tools",
+  "private": true,
+  "description": "Test pages and browser tests for Campaign Atlas. Not part of the Foundry module.",
+  "scripts": {
+    "pages": "node build-test-pages.js",
+    "test": "node build-test-pages.js && node tests/atlas.e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.48.2"
+  }
+}

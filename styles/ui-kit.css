@@ -1,0 +1,200 @@
+/* ===================================================================================================================
+   Campaign UI kit (shared design system, "Shared Design System - Design.md", step 2).
+
+   THE SOURCE IS WoW/shared-ui/ui-kit.css. Install-Modules.ps1 copies it into every module that lists
+   "styles/ui-kit.css" in its module.json; don't edit the copies.
+
+   Tokens: Custom Sheets writes each player's look as --ui-* on :root. Without it, the campaign dark look below.
+   Put class "cui" on a window's content (or any container) and use the .cui-* components inside it.
+   Everything reads well in light and dark looks.
+   =================================================================================================================== */
+
+.cui {
+  --cui-bg: var(--ui-bg, #120e0a);
+  --cui-card: var(--ui-card, #1c1610);
+  --cui-header: var(--ui-header, #2a2117);
+  --cui-input: var(--ui-input, #0c0906);
+  --cui-text: var(--ui-text, #eadfc8);
+  --cui-muted: var(--ui-muted, #a99b82);
+  --cui-accent: var(--ui-accent, #c9a45c);
+  --cui-accent-text: var(--ui-accent-text, #1a1206);
+  --cui-border: var(--ui-border, #4a3c28);
+  --cui-line: var(--ui-line, rgba(234, 223, 200, 0.13));
+  --cui-good: var(--ui-good, #79b066);
+  --cui-bad: var(--ui-bad, #e0645a);
+  --cui-warn: var(--ui-warn, #e0a35a);
+  --cui-font: var(--ui-font-body, "Signika", sans-serif);
+  --cui-font-title: var(--ui-font-title, "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif);
+  --cui-radius: var(--ui-radius, 8px);
+  --cui-space: var(--ui-space, 1);
+  --cui-shadow: var(--ui-shadow, 0 6px 20px rgb(0 0 0 / .45));
+  --cui-texture: var(--ui-texture, linear-gradient(transparent, transparent));
+  --cui-gap: calc(8px * var(--cui-space));
+  --cui-soft: color-mix(in srgb, var(--cui-text) 7%, transparent);
+  --cui-softer: color-mix(in srgb, var(--cui-text) 4%, transparent);
+  color: var(--cui-text);
+  font-family: var(--cui-font);
+  font-size: calc(14px * var(--ui-scale, 1));
+  line-height: 1.4;
+}
+
+/* The window around it: give the app's .window-content the class "cui cui-window". */
+.cui.cui-window, .cui-window .window-content { background: var(--cui-texture), var(--cui-bg); }
+.application:has(> .window-content.cui) > .window-header, .application.cui-app > .window-header { background: var(--cui-header); color: var(--cui-text); border-bottom: 1px solid var(--cui-line); }
+
+/* Text */
+.cui h1, .cui h2, .cui h3, .cui h4, .cui .cui-title { font-family: var(--cui-font-title); color: var(--cui-text); border: 0; margin: 0; padding: 0; font-weight: 700; }
+.cui h2 { font-size: calc(1.35em * var(--ui-title-scale, 1)); }
+.cui h3 { font-size: calc(1.12em * var(--ui-title-scale, 1)); }
+.cui h4 { font-size: 0.82em; text-transform: uppercase; letter-spacing: .05em; color: var(--cui-muted); font-family: var(--cui-font); }
+.cui .cui-sub, .cui .cui-muted { color: var(--cui-muted); font-size: 0.9em; }
+.cui .cui-good { color: var(--cui-good); }
+.cui .cui-bad { color: var(--cui-bad); }
+.cui .cui-warn { color: var(--cui-warn); }
+.cui a.cui-link { color: var(--cui-accent); text-decoration: underline dotted; cursor: pointer; }
+.cui p { margin: 0; }
+.cui dd, .cui dt, .cui li, .cui td, .cui th, .cui label { color: inherit; }
+
+/* Layout helpers */
+.cui .cui-stack { display: flex; flex-direction: column; gap: var(--cui-gap); }
+.cui .cui-row { display: flex; align-items: center; gap: var(--cui-gap); flex-wrap: wrap; }
+.cui .cui-grow { flex: 1 1 auto; min-width: 0; }
+.cui .cui-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--cui-gap); }
+.cui .cui-scroll { overflow: auto; min-height: 0; }
+.cui .cui-divider { height: 1px; background: var(--cui-line); border: 0; margin: 2px 0; }
+
+/* Tabs */
+.cui .cui-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--cui-border); flex-wrap: wrap; }
+.cui .cui-tab { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--cui-radius) var(--cui-radius) 0 0; cursor: pointer;
+  color: var(--cui-muted); font-family: var(--cui-font-title); background: transparent; border: 0; }
+.cui .cui-tab:hover { color: var(--cui-text); background: var(--cui-softer); }
+.cui .cui-tab.active { color: var(--cui-text); background: var(--cui-card); box-shadow: inset 0 -3px 0 var(--cui-accent); }
+
+/* Cards */
+.cui .cui-card { display: flex; flex-direction: column; gap: var(--cui-gap); padding: calc(10px * var(--cui-space)) calc(12px * var(--cui-space));
+  border-radius: calc(var(--cui-radius) + 4px); background: var(--cui-card); border: 1px solid var(--cui-line); }
+.cui .cui-card.raised { box-shadow: var(--cui-shadow); }
+.cui .cui-card.accent { border-color: var(--cui-accent); }
+.cui .cui-card-head { display: flex; align-items: center; gap: 10px; margin: calc(-10px * var(--cui-space)) calc(-12px * var(--cui-space)) 0; padding: 8px 12px;
+  background: var(--cui-header); border-radius: calc(var(--cui-radius) + 4px) calc(var(--cui-radius) + 4px) 0 0; border-bottom: 1px solid var(--cui-line); }
+.cui .cui-card-head > .cui-grow { display: flex; flex-direction: column; }
+.cui .cui-icon { flex: 0 0 auto; width: 38px; height: 38px; border-radius: var(--cui-radius); display: grid; place-items: center; font-size: 18px;
+  color: var(--cui-accent); background: color-mix(in srgb, var(--cui-accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cui-accent) 40%, transparent); }
+.cui .cui-icon img { width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: inherit; }
+
+/* Stat tiles */
+.cui .cui-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--cui-gap); }
+.cui .cui-stat { padding: 8px 10px; border-radius: var(--cui-radius); background: var(--cui-soft); }
+.cui .cui-stat > span { display: block; font-size: 0.8em; color: var(--cui-muted); }
+.cui .cui-stat > b { display: block; font-size: 1.35em; font-family: var(--cui-font-title); }
+
+/* Buttons */
+.cui .cui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: auto; min-height: 30px; padding: 0 12px; margin: 0;
+  border-radius: var(--cui-radius); border: 1px solid var(--cui-border); background: var(--cui-card); color: var(--cui-text);
+  font: inherit; font-weight: 600; font-size: 0.92em; line-height: 1; cursor: pointer; white-space: nowrap; text-transform: none; letter-spacing: normal; box-shadow: none; }
+.cui .cui-btn:hover { border-color: var(--cui-accent); background: color-mix(in srgb, var(--cui-accent) 10%, var(--cui-card)); }
+.cui .cui-btn:focus-visible { outline: 2px solid var(--cui-accent); outline-offset: 1px; }
+.cui .cui-btn.primary { background: var(--cui-accent); border-color: var(--cui-accent); color: var(--cui-accent-text); }
+.cui .cui-btn.primary:hover { filter: brightness(1.08); }
+.cui .cui-btn.danger:hover { border-color: var(--cui-bad); color: var(--cui-bad); background: color-mix(in srgb, var(--cui-bad) 10%, var(--cui-card)); }
+.cui .cui-btn.ghost { background: transparent; border-color: transparent; color: var(--cui-muted); }
+.cui .cui-btn.ghost:hover { color: var(--cui-text); background: var(--cui-soft); }
+.cui .cui-btn.big { min-height: 38px; font-size: 1em; padding: 0 16px; }
+.cui .cui-btn.small { min-height: 24px; padding: 0 8px; font-size: 0.82em; }
+.cui .cui-btn.wide { width: 100%; }
+.cui .cui-btn.icon { width: 30px; padding: 0; }
+.cui .cui-btn:disabled, .cui .cui-btn[aria-disabled=true] { opacity: .45; cursor: default; filter: none; }
+
+/* Pills, tags, chips */
+.cui .cui-pill { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 99px; font-size: 0.8em; font-weight: 600;
+  background: var(--cui-soft); color: var(--cui-text); border: 1px solid var(--cui-line); white-space: nowrap; }
+.cui .cui-pill.accent { background: color-mix(in srgb, var(--cui-accent) 18%, transparent); border-color: color-mix(in srgb, var(--cui-accent) 50%, transparent); }
+.cui .cui-pill.good { background: color-mix(in srgb, var(--cui-good) 16%, transparent); border-color: color-mix(in srgb, var(--cui-good) 50%, transparent); color: var(--cui-good); }
+.cui .cui-pill.bad { background: color-mix(in srgb, var(--cui-bad) 14%, transparent); border-color: color-mix(in srgb, var(--cui-bad) 50%, transparent); color: var(--cui-bad); }
+.cui .cui-pill.warn { background: color-mix(in srgb, var(--cui-warn) 14%, transparent); border-color: color-mix(in srgb, var(--cui-warn) 50%, transparent); color: var(--cui-warn); }
+.cui .cui-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cui .cui-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; cursor: pointer; font-size: 0.88em;
+  border: 1px solid var(--cui-line); color: var(--cui-muted); background: transparent; }
+.cui .cui-chip:hover { color: var(--cui-text); }
+.cui .cui-chip.on { color: var(--cui-text); border-color: var(--cui-accent); background: color-mix(in srgb, var(--cui-accent) 14%, transparent); }
+
+/* Fields */
+.cui input[type=text], .cui input[type=number], .cui input[type=search], .cui input:not([type]), .cui select, .cui textarea {
+  background: var(--cui-input); color: var(--cui-text); border: 1px solid var(--cui-border); border-radius: calc(var(--cui-radius) - 2px); font: inherit; }
+.cui input:focus, .cui select:focus, .cui textarea:focus { outline: none; border-color: var(--cui-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--cui-accent) 25%, transparent); }
+.cui input[type=checkbox], .cui input[type=radio], .cui input[type=range] { accent-color: var(--cui-accent); }
+.cui .cui-field { display: flex; flex-direction: column; gap: 3px; font-size: 0.9em; color: var(--cui-muted); }
+.cui .cui-field > input, .cui .cui-field > select, .cui .cui-field > textarea { color: var(--cui-text); }
+.cui .cui-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--cui-gap); }
+.cui .cui-form .wide { grid-column: 1 / -1; }
+.cui .cui-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--cui-text); }
+
+/* Progress bars */
+.cui .cui-bar { position: relative; height: 8px; border-radius: 99px; background: var(--cui-soft); overflow: hidden; }
+.cui .cui-bar > i { display: block; height: 100%; border-radius: inherit; background: var(--cui-accent); }
+.cui .cui-bar.good > i { background: var(--cui-good); }
+.cui .cui-bar.bad > i { background: var(--cui-bad); }
+.cui .cui-bar.tall { height: 16px; }
+.cui .cui-bar.tall > span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--cui-text); }
+
+/* Lists and rows */
+.cui .cui-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.cui .cui-item { display: flex; align-items: center; gap: var(--cui-gap); padding: 6px 10px; border-radius: var(--cui-radius); background: var(--cui-card); border: 1px solid var(--cui-line); }
+.cui .cui-item.selectable { cursor: pointer; }
+.cui .cui-item.selectable:hover { border-color: var(--cui-border); }
+.cui .cui-item.on { border-color: var(--cui-accent); background: color-mix(in srgb, var(--cui-accent) 12%, var(--cui-card)); }
+.cui .cui-item > img { width: 30px; height: 30px; border: 0; border-radius: 6px; }
+
+/* Have / need rows */
+.cui .cui-need { display: flex; align-items: center; gap: 8px; padding: 5px 9px; border-radius: var(--cui-radius); background: var(--cui-soft); }
+.cui .cui-need > span { flex: 1; }
+.cui .cui-need.ok > b, .cui .cui-need.ok > .fa-check { color: var(--cui-good); }
+.cui .cui-need.no > b, .cui .cui-need.no > .fa-xmark { color: var(--cui-bad); }
+
+/* Key / value facts */
+.cui .cui-facts { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: 0.92em; }
+.cui .cui-facts dt { color: var(--cui-muted); }
+.cui .cui-facts dd { margin: 0; }
+
+/* Tables */
+.cui table.cui-table { width: 100%; border-collapse: collapse; background: transparent; border: 0; }
+.cui table.cui-table thead, .cui table.cui-table tbody, .cui table.cui-table tr { background: transparent; border: 0; text-shadow: none; }
+.cui table.cui-table th { text-align: left; font-size: 0.8em; text-transform: uppercase; letter-spacing: .04em; color: var(--cui-muted); background: transparent; border-bottom: 1px solid var(--cui-border); padding: 4px 8px; }
+.cui table.cui-table td { padding: 5px 8px; border-bottom: 1px solid var(--cui-line); }
+.cui table.cui-table tr:nth-child(even) td { background: var(--cui-softer); }
+
+/* Empty states and notices */
+.cui .cui-empty { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: calc(var(--cui-radius) + 4px); border: 1px dashed var(--cui-border); background: var(--cui-softer); }
+.cui .cui-empty > i { font-size: 24px; color: var(--cui-accent); }
+.cui .cui-empty h3 { margin-bottom: 4px; }
+.cui .cui-empty p { color: var(--cui-muted); }
+.cui .cui-notice { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: var(--cui-radius); border-left: 4px solid var(--cui-accent); background: var(--cui-soft); }
+.cui .cui-notice.warn { border-left-color: var(--cui-warn); }
+.cui .cui-notice.bad { border-left-color: var(--cui-bad); }
+.cui .cui-notice.good { border-left-color: var(--cui-good); }
+
+/* Toolbars and footers */
+.cui .cui-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0; }
+.cui .cui-toolbar > input[type=search] { flex: 1 1 160px; }
+.cui .cui-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding-top: 8px; border-top: 1px solid var(--cui-line); }
+.cui .cui-foot > .cui-grow { color: var(--cui-warn); }
+
+/* Folding sections */
+.cui details.cui-fold { border-radius: var(--cui-radius); background: var(--cui-card); border: 1px solid var(--cui-line); }
+.cui details.cui-fold > summary { cursor: pointer; padding: 7px 12px; font-family: var(--cui-font-title); color: var(--cui-text); }
+.cui details.cui-fold > summary > i { color: var(--cui-accent); width: 1.2em; }
+.cui details.cui-fold > .cui-fold-body { padding: 4px 12px 10px; display: flex; flex-direction: column; gap: 6px; }
+
+/* Dialogs: give a DialogV2 the classes "cui-app cui-dialog" (and the kit root on its content, see "cui-window" above)
+   and its form fields and footer buttons follow the kit. */
+.cui-dialog .window-content.cui { padding: calc(12px * var(--cui-space)); gap: var(--cui-gap); }
+.cui-dialog .cui .form-group > label, .cui-dialog .cui .hint { color: var(--cui-muted); }
+.cui-dialog .cui fieldset { border: 1px solid var(--cui-line); border-radius: var(--cui-radius); }
+.cui-dialog .cui fieldset > legend { color: var(--cui-muted); }
+.cui-dialog .cui .form-footer { gap: 8px; }
+.cui-dialog .cui .form-footer button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 14px;
+  border-radius: var(--cui-radius); border: 1px solid var(--cui-border); background: var(--cui-card); color: var(--cui-text);
+  font: inherit; font-weight: 600; text-transform: none; letter-spacing: normal; box-shadow: none; cursor: pointer; }
+.cui-dialog .cui .form-footer button:hover { border-color: var(--cui-accent); background: color-mix(in srgb, var(--cui-accent) 10%, var(--cui-card)); }
+.cui-dialog .cui .form-footer button[autofocus], .cui-dialog .cui .form-footer button.default, .cui-dialog .cui .form-footer button[data-action="ok"], .cui-dialog .cui .form-footer button[data-action="yes"] {
+  background: var(--cui-accent); border-color: var(--cui-accent); color: var(--cui-accent-text); }

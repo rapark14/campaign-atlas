@@ -1,0 +1,41 @@
+{
+  "id": "campaign-atlas",
+  "title": "Campaign Atlas",
+  "description": "An interactive world map for Ryan's WoW-inspired campaign: zone borders, pins, fog over undiscovered zones, a route measure in miles and days that follows roads and slows in difficult terrain, a party marker, and a GM editor for borders, regions and pins with undo. The map is saved in the world; players see only what the GM reveals. Standalone; with Campaign Ledger, shows party standing and raises a region's blight when its ledger clock fills. Reads the map image from any active module that provides it. Opened from the token controls on the left toolbar. Since 0.8.0: split regions, coastline snapping and editing, pings, player note pins with journals, a journey planner, a 'Previously on' replay, creeping blight players can see, a hidden war table, and weather from a 2d6 table.",
+  "version": "0.15.1",
+  "authors": [
+    {
+      "name": "Ryan Parker"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "relationships": {
+    "recommends": [
+      {
+        "id": "campaign-homebrew",
+        "type": "module",
+        "reason": "Carries the world map image and the zone data file (0.4.0 or later)."
+      },
+      {
+        "id": "campaign-ledger",
+        "type": "module",
+        "reason": "Optional: shows party standing and threat clocks on regions."
+      }
+    ]
+  },
+  "scripts": [
+    "scripts/viewer.js"
+  ],
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/ui-kit.css",
+    "styles/atlas.css"
+  ],
+  "flags": {},
+  "socket": true
+}

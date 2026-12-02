@@ -1,0 +1,7 @@
+node_modules/
+*.zip
+dist/
+.DS_Store
+Thumbs.db
+tools/gm-test.html
+tools/player-test.html
